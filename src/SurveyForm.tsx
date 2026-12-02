@@ -20,7 +20,7 @@ export function SurveyForm({ survey }: { survey: Survey }) {
   const q = qs[step];
 
   useEffect(() => {
-    document.title = `${survey.business} · ${survey.kind} — Trinity Survey (Prototype)`;
+    document.title = `${survey.business} · ${survey.kind} — Survey (Prototype)`;
   }, [survey]);
 
   // The step that is really on screen. Clicks on a question that is sliding away
@@ -157,7 +157,7 @@ export function SurveyForm({ survey }: { survey: Survey }) {
 
         <div className="mt-8 text-center space-y-3">
           <p className="text-xs text-ink-muted">
-            Sample {survey.kind.toLowerCase()} form from <a href="#/" className="font-semibold text-brand-dark hover:underline">Trinity Survey (Prototype)</a>. {survey.business} is made up.
+            Sample {survey.kind.toLowerCase()} form from <a href="#/" className="font-semibold text-brand-dark hover:underline">Survey (Prototype)</a>. {survey.business} is made up.
           </p>
           <TrinityCredit />
         </div>

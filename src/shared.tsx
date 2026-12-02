@@ -6,7 +6,7 @@ import { sampleResponses, type Response, type Survey } from './surveys';
 export const TRINITY_URL = 'https://trinity-tech.vercel.app';
 export const START_PROJECT_URL = `${TRINITY_URL}/project?category=${encodeURIComponent('Feedback / Survey Form')}`;
 export const trinityWhatsapp = (about: string) =>
-  `https://wa.me/917075452718?text=${encodeURIComponent(`Hi Trinity Tech, I saw ${about} in Trinity Survey (Prototype) and would like a feedback form for my business.`)}`;
+  `https://wa.me/917075452718?text=${encodeURIComponent(`Hi Trinity Tech, I saw ${about} in Survey (Prototype) and would like a feedback form for my business.`)}`;
 
 const ICONS: Record<string, LucideIcon> = { utensils: Utensils, ticket: Ticket, graduation: GraduationCap, activity: Activity };
 export function Icon({ name, className = 'w-5 h-5' }: { name: string; className?: string }) {

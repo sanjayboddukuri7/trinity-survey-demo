@@ -18,7 +18,7 @@ export function Results({ survey }: { survey: Survey }) {
   const index = SURVEYS.indexOf(survey);
   const [unlocked, setUnlocked] = useState(() => sessionStorage.getItem('trinity-survey-demo:pin') === PIN);
   useEffect(() => {
-    document.title = `Results · ${survey.business} — Trinity Survey (Prototype)`;
+    document.title = `Results · ${survey.business} — Survey (Prototype)`;
   }, [survey]);
 
   return (
@@ -108,7 +108,7 @@ function Dashboard({ survey }: { survey: Survey }) {
       </div>
 
       <div className="mt-10 text-center space-y-2">
-        <p className="text-xs text-ink-muted">Owner view of a sample form in <a href="#/" className="font-semibold text-brand-dark hover:underline">Trinity Survey (Prototype)</a>.</p>
+        <p className="text-xs text-ink-muted">Owner view of a sample form in <a href="#/" className="font-semibold text-brand-dark hover:underline">Survey (Prototype)</a>.</p>
         <TrinityCredit />
       </div>
     </div>

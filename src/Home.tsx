@@ -16,7 +16,7 @@ const WHY = [
 
 export function Home() {
   useEffect(() => {
-    document.title = 'Trinity Survey (Prototype) — feedback & survey forms by Trinity Tech';
+    document.title = 'Survey (Prototype) — feedback & survey forms by Trinity Tech';
   }, []);
   return (
     <div className="bg-night text-white">
@@ -146,7 +146,7 @@ export function Home() {
 
       <footer className="border-t border-white/10">
         <div className="wrap py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-white/50">
-          <p><b className="text-white">Trinity Survey (Prototype)</b> is a prototype by Trinity Tech. Businesses and replies are made up.</p>
+          <p><b className="text-white">Survey (Prototype)</b> is a prototype by Trinity Tech. Businesses and replies are made up.</p>
           <TrinityCredit dark />
         </div>
       </footer>

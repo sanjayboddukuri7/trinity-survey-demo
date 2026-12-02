@@ -1,4 +1,4 @@
-# Trinity Survey (Prototype)
+# Survey (Prototype)
 
 A prototype by [Trinity Tech](https://trinity-tech.vercel.app) that explains **what feedback and survey forms are for** and shows **4 working forms**, each with an **owner results dashboard**.
 
