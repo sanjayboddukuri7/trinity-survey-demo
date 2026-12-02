@@ -71,7 +71,9 @@ export function SurveyForm({ survey }: { survey: Survey }) {
     <div className="min-h-screen flex flex-col">
       <PrototypeBar label={survey.kind} index={index} total={SURVEYS.length} prev={SURVEYS[index - 1]} next={SURVEYS[index + 1]} />
 
-      <div className="flex-1 w-full max-w-xl mx-auto px-4 py-8 sm:py-12 flex flex-col">
+      <div className="flex-1 grid lg:grid-cols-[0.9fr_1.1fr]">
+      <SidePanel survey={survey} step={step} total={qs.length} />
+      <div className="w-full max-w-xl mx-auto px-4 py-8 sm:py-12 flex flex-col lg:justify-center">
         {/* business header */}
         <div className="flex items-center justify-between gap-3 mb-6">
           <div className="flex items-center gap-2.5">
@@ -162,7 +164,46 @@ export function SurveyForm({ survey }: { survey: Survey }) {
           <TrinityCredit />
         </div>
       </div>
+      </div>
     </div>
+  );
+}
+
+const PHOTO: Record<string, [string, string]> = {
+  restaurant: ['1668236543090-82eba5ee5976', 'paul19977'],
+  product: ['1629198688000-71f23e745b6e', 'reubenmansell'],
+};
+
+/** Left side on wide screens: the brand, a photo or pattern, and a big step counter. */
+function SidePanel({ survey, step, total }: { survey: Survey; step: number; total: number }) {
+  const photo = PHOTO[survey.slug];
+  const label = step < 0 ? 'Welcome' : step >= total ? 'Done' : `${String(step + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+  return (
+    <aside className="hidden lg:flex relative overflow-hidden bg-brand text-white flex-col justify-end p-12 min-h-[calc(100vh-40px)] sticky top-0" aria-hidden>
+      {photo ? (
+        <>
+          <motion.img initial={{ scale: 1.15 }} animate={{ scale: 1 }} transition={{ duration: 2.4, ease: [0.16, 1, 0.3, 1] }} src={`https://images.unsplash.com/photo-${photo[0]}?auto=format&fit=crop&w=1400&q=75`} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
+        </>
+      ) : (
+        <div className="absolute inset-0">
+          {[0, 1, 2, 3].map(i => (
+            <motion.span key={i} className="absolute rounded-full border border-white/20" style={{ width: 220 + i * 180, height: 220 + i * 180, left: '60%', top: '30%', x: '-50%', y: '-50%' }}
+              animate={{ scale: [1, 1.06, 1], opacity: [0.5, 1, 0.5] }} transition={{ duration: 5 + i, repeat: Infinity, ease: 'easeInOut' }} />
+          ))}
+          <div className="absolute inset-0 bg-[radial-gradient(60%_60%_at_60%_30%,rgba(255,255,255,0.18),transparent_70%)]" />
+        </div>
+      )}
+      <div className="relative">
+        <div className="flex items-center gap-3"><span className="w-11 h-11 rounded-xl bg-white/15 backdrop-blur grid place-items-center"><Icon name={survey.logoIcon} /></span><span className="font-display text-xl font-bold">{survey.business}</span></div>
+        <div className="mt-10 h-[1.1em] overflow-hidden font-display font-bold text-[96px] leading-none tracking-tight">
+          <AnimatePresence mode="popLayout"><motion.div key={label} initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '-100%' }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}>{label}</motion.div></AnimatePresence>
+        </div>
+        <p className="mt-6 text-2xl font-display leading-snug max-w-md">{survey.title}</p>
+        <p className="mt-3 text-white/70 max-w-md">{survey.intro}</p>
+        {photo && <p className="mt-8 text-[11px] text-white/50">Photo: @{photo[1]} / Unsplash</p>}
+      </div>
+    </aside>
   );
 }
 
