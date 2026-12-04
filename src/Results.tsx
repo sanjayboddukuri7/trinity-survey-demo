@@ -108,7 +108,7 @@ function Dashboard({ survey }: { survey: Survey }) {
       </div>
 
       <div className="mt-10 text-center space-y-2">
-        <p className="text-xs text-ink-muted">Owner view of a sample form in <a href="#/" className="font-semibold text-brand-dark hover:underline">Survey (Prototype)</a>.</p>
+        <p className="text-xs text-ink-muted">Owner view of a sample form in <a href="#/all" className="font-semibold text-brand-dark hover:underline">Survey (Prototype)</a>.</p>
         <TrinityCredit />
       </div>
     </div>

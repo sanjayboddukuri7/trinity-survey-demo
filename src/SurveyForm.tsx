@@ -159,7 +159,7 @@ export function SurveyForm({ survey }: { survey: Survey }) {
 
         <div className="mt-8 text-center space-y-3">
           <p className="text-xs text-ink-muted">
-            Sample {survey.kind.toLowerCase()} form from <a href="#/" className="font-semibold text-brand-dark hover:underline">Survey (Prototype)</a>. {survey.business} is made up.
+            Sample {survey.kind.toLowerCase()} form from <a href="#/all" className="font-semibold text-brand-dark hover:underline">Survey (Prototype)</a>. {survey.business} is made up.
           </p>
           <TrinityCredit />
         </div>
