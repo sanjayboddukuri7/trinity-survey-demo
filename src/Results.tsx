@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import QRCode from 'qrcode';
+import { motion } from 'motion/react';
 import { ArrowLeft, Download, FileSpreadsheet, Lock, MessageSquareText, Printer, RotateCcw, Star, Users } from 'lucide-react';
 import { EMOJI, EMOJI_LABELS, SURVEYS, type Question, type Response, type Survey } from './surveys';
 import { Icon, PrototypeBar, TrinityCredit, allResponses, clearOwn, useTheme } from './shared';
@@ -119,21 +120,24 @@ function Dashboard({ survey }: { survey: Survey }) {
 
 function Kpi({ label, value, hint, icon }: { label: string; value: string; hint?: string; icon?: ReactNode }) {
   return (
-    <div className="card p-5">
+    <motion.div initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="card relative overflow-hidden p-5">
+      <span className="absolute inset-x-0 top-0 h-1 bg-brand" aria-hidden />
+      <span className="pointer-events-none absolute -right-8 -bottom-10 w-28 h-28 rounded-full bg-brand/10" aria-hidden />
       <div className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">{label}</div>
       <div className="mt-2 font-display text-3xl font-bold tabular-nums flex items-center gap-2">{value}{icon}</div>
       {hint && <div className="mt-1 text-xs text-ink-muted line-clamp-1">{hint}</div>}
-    </div>
+    </motion.div>
   );
 }
 
 function Panel({ title, sub, children, wide = false }: { title: string; sub?: string; children: ReactNode; wide?: boolean }) {
   return (
-    <section className={`card p-5 sm:p-6 ${wide ? 'md:col-span-2' : ''}`}>
-      <h2 className="font-semibold leading-snug">{title}</h2>
+    <motion.section initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      className={`card p-5 sm:p-6 hover:shadow-glow transition-shadow duration-500 ${wide ? 'md:col-span-2' : ''}`}>
+      <h2 className="font-semibold leading-snug flex items-center gap-2"><span className="w-1.5 h-4 rounded-full bg-brand" aria-hidden />{title}</h2>
       {sub && <p className="text-xs text-ink-muted mt-0.5">{sub}</p>}
       <div className="mt-4">{children}</div>
-    </section>
+    </motion.section>
   );
 }
 
@@ -144,7 +148,7 @@ function Bar({ label, count, total, emphasis = false }: { label: ReactNode; coun
       <div className="text-sm text-ink-soft truncate">{label}</div>
       <div className="text-sm tabular-nums text-ink"><b>{p}%</b> <span className="text-ink-muted text-xs">({count})</span></div>
       <div className="col-span-2 h-2.5 rounded-full bg-black/[0.05] overflow-hidden">
-        <div className={`h-full rounded-full ${emphasis ? 'bg-brand' : 'bg-brand/70'}`} style={{ width: `${p}%`, transition: 'width .5s' }} />
+        <motion.div className={`h-full rounded-full ${emphasis ? 'bg-brand' : 'bg-brand/70'}`} initial={{ width: 0 }} whileInView={{ width: `${p}%` }} viewport={{ once: true }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }} />
       </div>
     </div>
   );
